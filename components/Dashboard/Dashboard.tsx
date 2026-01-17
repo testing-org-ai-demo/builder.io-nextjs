@@ -1,24 +1,17 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styles from "./styles.module.css";
-
-interface TableRow {
-  id: number;
-  name: string;
-  dateOfBirth: string;
-  jobTitle: string;
-}
+import DashboardTab from "./DashboardTab";
+import UsersTab from "./UsersTab";
 
 interface DashboardProps {
   balance?: string;
 }
 
+type TabType = "dashboard" | "events" | "users";
+
 function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
-  const tableData: TableRow[] = [
-    { id: 1, name: "Darlene Robertson", dateOfBirth: "02/07/1971", jobTitle: "Dog Trainer" },
-    { id: 2, name: "Ronald Richards", dateOfBirth: "28/03/1968", jobTitle: "Marketing Head" },
-    { id: 3, name: "Jenone Bell", dateOfBirth: "12/08/1985", jobTitle: "President of Sales" },
-  ];
+  const [activeTab, setActiveTab] = useState<TabType>("dashboard");
 
   return (
     <div className={styles.dashboard}>
@@ -26,7 +19,7 @@ function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
       <nav className={styles.topNav}>
         <div className={styles.topNavLeft}>
           <svg className={styles.sunIcon} width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16.5 0V4.5H19.5V0H16.5ZM6.33398 4.21289L4.21289 6.33398L7.39453 9.51562L9.51562 7.39453L6.33398 4.21289ZM29.666 4.21289L26.4844 7.39453L28.6055 9.51562L31.7871 6.33398L29.666 4.21289ZM18 7.5C12.2188 7.5 7.5 12.2188 7.5 18C7.5 23.7812 12.2188 28.5 18 28.5C23.7812 28.5 28.5 23.7812 28.5 18C28.5 12.2188 23.7812 7.5 18 7.5ZM18 10.5C22.1599 10.5 25.5 13.8401 25.5 18C25.5 22.1599 22.1599 25.5 18 25.5C13.8401 25.5 10.5 22.1599 10.5 18C10.5 13.8401 13.8401 10.5 18 10.5ZM0 16.5V19.5H4.5V16.5H0ZM31.5 16.5V19.5H36V16.5H31.5ZM7.39453 26.4844L4.21289 29.666L6.33398 31.7871L9.51562 28.6055L7.39453 26.4844ZM28.6055 26.4844L26.4844 28.6055L29.666 31.7871L31.7871 29.666L28.6055 26.4844ZM16.5 31.5V36H19.5V31.5H16.5Z" fill="#545F71"/>
+            <path d="M31.5 15C31.5 22.4558 25.4558 28.5 18 28.5C14.5066 28.5 11.4233 27.0466 9.225 24.75C8.16 23.4983 7.29 22.0466 6.71325 20.445C6.34425 19.455 6.525 18.315 7.155 17.52C8.3325 16.0433 9.975 15 11.8575 15C14.9325 15 17.3925 17.1525 17.8725 20.0325C17.945 20.52 18.405 20.895 18.9 20.895C19.395 20.895 19.8525 20.52 19.9275 20.0325C20.4075 17.1525 22.8675 15 25.9425 15C27.825 15 29.4675 16.0433 30.645 17.52C31.275 18.315 31.4565 19.455 31.0875 20.445C30.5108 22.0466 29.64 23.4983 28.575 24.75C26.3767 27.0466 23.2933 28.5 19.8 28.5" fill="#545F71"/>
           </svg>
           <div className={styles.brandName}>Knackline</div>
         </div>
@@ -44,7 +37,10 @@ function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
       {/* Side Navigation */}
       <aside className={styles.sideNav}>
         <div className={styles.navItems}>
-          <div className={`${styles.navItem} ${styles.navItemActive}`}>
+          <div
+            className={`${styles.navItem} ${activeTab === "dashboard" ? styles.navItemActive : ""}`}
+            onClick={() => setActiveTab("dashboard")}
+          >
             <svg className={styles.navIcon} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M19 11H5M19 11C20.1046 11 21 11.8954 21 13V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V13C3 11.8954 3.89543 11 5 11M19 11V9C19 7.89543 18.1046 7 17 7M5 11V9C5 7.89543 5.89543 7 7 7M7 7V5C7 3.89543 7.89543 3 9 3H15C16.1046 3 17 3.89543 17 5V7M7 7H17" stroke="#545F71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -53,7 +49,10 @@ function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
               <path d="M7.5 4.16666L13.3333 9.99999L7.5 15.8333" stroke="#9BA5B7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className={styles.navItem}>
+          <div
+            className={`${styles.navItem} ${activeTab === "events" ? styles.navItemActive : ""}`}
+            onClick={() => setActiveTab("events")}
+          >
             <svg className={styles.navIcon} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M8 7V3M16 7V3M7 11H17M5 21H19C20.1046 21 21 20.1046 21 19V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V19C3 20.1046 3.89543 21 5 21Z" stroke="#545F71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -62,7 +61,10 @@ function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
               <path d="M7.5 4.16666L13.3333 9.99999L7.5 15.8333" stroke="#9BA5B7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className={styles.navItem}>
+          <div
+            className={`${styles.navItem} ${activeTab === "users" ? styles.navItemActive : ""}`}
+            onClick={() => setActiveTab("users")}
+          >
             <svg className={styles.navIcon} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 4.35418C12.7329 3.52375 13.8053 3 15 3C17.2091 3 19 4.79086 19 7C19 9.20914 17.2091 11 15 11C13.8053 11 12.7329 10.4762 12 9.64582M15 21H3V20C3 16.6863 5.68629 14 9 14C12.3137 14 15 16.6863 15 20V21ZM15 21H21V20C21 16.6863 18.3137 14 15 14C13.9071 14 12.8825 14.2922 12 14.8027M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="#545F71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -84,51 +86,13 @@ function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
 
       {/* Main Content */}
       <main className={styles.mainContent}>
-        {/* Account Summary Cards */}
-        <div className={styles.accountSummaryCards}>
-          <div className={styles.accountCard}>
-            <div className={styles.balanceAmount}>{balance}</div>
-            <button className={`${styles.btn} ${styles.btnSecondary}`}>
-              <span className={styles.btnLabel}>Transfer</span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 4V9H4.58152M19.9381 11C19.446 7.05369 16.0796 4 12 4C8.64262 4 5.76829 6.06817 4.58152 9M4.58152 9H9M20 20V15H19.4185M19.4185 15C18.2317 17.9318 15.3574 20 12 20C7.92038 20 4.55399 16.9463 4.06189 13M19.4185 15H15" stroke="#545F71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
+        {activeTab === "dashboard" && <DashboardTab balance={balance} />}
+        {activeTab === "users" && <UsersTab />}
+        {activeTab === "events" && (
+          <div className={styles.emptyState}>
+            <p>Events tab content coming soon...</p>
           </div>
-          <div className={styles.accountCard}>
-            <div className={styles.balanceAmount}>{balance}</div>
-            <button className={`${styles.btn} ${styles.btnPrimary}`}>
-              <span className={styles.btnLabel}>Add money</span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 6V12M12 12V18M12 12H18M12 12L6 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Table */}
-        <div className={styles.tableContainer}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th className={styles.tableHeader}>#</th>
-                <th className={styles.tableHeader}>Name</th>
-                <th className={styles.tableHeader}>Date of Birth</th>
-                <th className={styles.tableHeader}>Job Title</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tableData.map((row) => (
-                <tr key={row.id} className={styles.tableRow}>
-                  <td className={styles.tableCell}>{row.id}</td>
-                  <td className={styles.tableCell}>{row.name}</td>
-                  <td className={styles.tableCell}>{row.dateOfBirth}</td>
-                  <td className={styles.tableCell}>{row.jobTitle}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        )}
       </main>
     </div>
   );

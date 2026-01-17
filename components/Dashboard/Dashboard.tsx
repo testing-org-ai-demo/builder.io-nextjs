@@ -1,24 +1,17 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styles from "./styles.module.css";
-
-interface TableRow {
-  id: number;
-  name: string;
-  dateOfBirth: string;
-  jobTitle: string;
-}
+import DashboardTab from "./DashboardTab";
+import UsersTab from "./UsersTab";
 
 interface DashboardProps {
   balance?: string;
 }
 
+type TabType = "dashboard" | "events" | "users";
+
 function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
-  const tableData: TableRow[] = [
-    { id: 1, name: "Darlene Robertson", dateOfBirth: "02/07/1971", jobTitle: "Dog Trainer" },
-    { id: 2, name: "Ronald Richards", dateOfBirth: "28/03/1968", jobTitle: "Marketing Head" },
-    { id: 3, name: "Jenone Bell", dateOfBirth: "12/08/1985", jobTitle: "President of Sales" },
-  ];
+  const [activeTab, setActiveTab] = useState<TabType>("dashboard");
 
   return (
     <div className={styles.dashboard}>
